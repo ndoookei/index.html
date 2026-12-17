@@ -69,7 +69,24 @@ nav{display:flex;gap:1.4rem;}
 nav a{color:var(--muted);text-decoration:none;font-size:0.92rem;}
 nav a:hover{color:var(--text);}
 
-.hero{padding:3.5rem 0 3rem;}
+.hero{position:relative;padding:3.5rem 0 3rem;overflow:hidden;}
+.hero-grid{position:relative;z-index:1;}
+.terminal-bg{
+  position:absolute;inset:-2rem 0 -2rem 0;z-index:0;pointer-events:none;
+  overflow:hidden;opacity:.24;
+  font-family:'Courier New',monospace;font-size:.82rem;line-height:1.9;
+  color:var(--cyan);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
+}
+.terminal-bg span{position:absolute;white-space:nowrap;animation:terminal-drift 16s linear infinite alternate;}
+.terminal-bg span:nth-child(1){top:8%;left:5%;animation-delay:-3s;}
+.terminal-bg span:nth-child(2){top:21%;right:8%;animation-delay:-11s;}
+.terminal-bg span:nth-child(3){top:36%;left:12%;animation-delay:-7s;}
+.terminal-bg span:nth-child(4){top:49%;right:3%;animation-delay:-1s;}
+.terminal-bg span:nth-child(5){top:64%;left:3%;animation-delay:-13s;}
+.terminal-bg span:nth-child(6){top:78%;right:10%;animation-delay:-5s;}
+.terminal-bg span:nth-child(7){top:92%;left:18%;animation-delay:-9s;}
+@keyframes terminal-drift{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+@media (prefers-reduced-motion:reduce){.terminal-bg span{animation:none}}
 .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;}
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr;}}
 .eyebrow{color:var(--amber);font-size:0.95rem;font-weight:500;margin-bottom:0.8rem;}
@@ -178,6 +195,15 @@ footer{padding:1.6rem 0;text-align:center;color:var(--muted);font-size:0.85rem;b
 
 <main id="main">
 <section class="hero">
+  <div class="terminal-bg" aria-hidden="true">
+    <span>root@dakar:~$ ping 192.168.1.1</span>
+    <span>interface GigabitEthernet0/1 is up</span>
+    <span>switch# configure terminal</span>
+    <span>VLAN 10 — IT ─ VLAN 20 — DATA ─ VLAN 30 — VOIP</span>
+    <span>root@dakar:~$ nmap -sV 10.0.0.0/24</span>
+    <span>router# show ip route</span>
+    <span>OK — latency 8 ms — packet loss 0%</span>
+  </div>
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow">Ingénieur Réseaux & Télécoms</div>
